@@ -1,106 +1,171 @@
+bash
+
+cat > /mnt/user-data/outputs/eve/index.html << 'HTMLEOF'
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>EVE — Personal Operating System</title>
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Orbitron:wght@400;600;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════
-     IDLE / WELCOME SCREEN
-════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     IDLE SCREEN
+════════════════════════════════════ -->
 <div id="idle-screen">
   <canvas id="particle-canvas"></canvas>
+
+  <!-- Deep atmospheric layers -->
+  <div class="idle-bg-layer idle-bg-1"></div>
+  <div class="idle-bg-layer idle-bg-2"></div>
+  <div class="idle-bg-layer idle-bg-3"></div>
+
+  <!-- HUD frame lines -->
+  <div class="hud-frame">
+    <div class="hud-line hud-top"></div>
+    <div class="hud-line hud-bottom"></div>
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+  </div>
+
+  <!-- Corner data -->
+  <div class="idle-data idle-data-tl">
+    <span class="idata-label">SYSTEM</span>
+    <span class="idata-val">EVE OS v1.0</span>
+  </div>
+  <div class="idle-data idle-data-tr">
+    <span class="idata-label">STATUS</span>
+    <span class="idata-val" id="idle-status">STANDBY</span>
+  </div>
+  <div class="idle-data idle-data-bl">
+    <span class="idata-label">LOCATION</span>
+    <span class="idata-val">BRASÍLIA · UTC−3</span>
+  </div>
+  <div class="idle-data idle-data-br">
+    <span class="idata-label">TIME</span>
+    <span class="idata-val" id="idle-corner-time">—</span>
+  </div>
+
+  <!-- Central content -->
   <div class="idle-content">
-    <div class="eve-sigil">
-      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="40" cy="40" r="35" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
-        <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
-        <circle cx="40" cy="40" r="4" fill="currentColor" opacity="0.9"/>
-        <line x1="40" y1="5" x2="40" y2="20" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        <line x1="40" y1="60" x2="40" y2="75" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        <line x1="5" y1="40" x2="20" y2="40" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        <line x1="60" y1="40" x2="75" y2="40" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-        <circle cx="40" cy="5" r="1.5" fill="currentColor" opacity="0.6"/>
-        <circle cx="40" cy="75" r="1.5" fill="currentColor" opacity="0.6"/>
-        <circle cx="5" cy="40" r="1.5" fill="currentColor" opacity="0.6"/>
-        <circle cx="75" cy="40" r="1.5" fill="currentColor" opacity="0.6"/>
+    <!-- Sigil -->
+    <div class="idle-sigil-wrap">
+      <div class="sigil-ring sigil-ring-outer"></div>
+      <div class="sigil-ring sigil-ring-mid"></div>
+      <svg class="sigil-core" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.2"/>
+        <circle cx="50" cy="50" r="28" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <circle cx="50" cy="50" r="5" fill="currentColor" opacity="0.9"/>
+        <line x1="50" y1="8" x2="50" y2="22" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+        <line x1="50" y1="78" x2="50" y2="92" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+        <line x1="8" y1="50" x2="22" y2="50" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+        <line x1="78" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+        <circle cx="50" cy="8" r="2" fill="currentColor" opacity="0.5"/>
+        <circle cx="50" cy="92" r="2" fill="currentColor" opacity="0.5"/>
+        <circle cx="8" cy="50" r="2" fill="currentColor" opacity="0.5"/>
+        <circle cx="92" cy="50" r="2" fill="currentColor" opacity="0.5"/>
+        <!-- Diagonal tick marks -->
+        <line x1="27" y1="27" x2="33" y2="33" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+        <line x1="73" y1="27" x2="67" y2="33" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+        <line x1="27" y1="73" x2="33" y2="67" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+        <line x1="73" y1="73" x2="67" y2="67" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
       </svg>
+      <div class="sigil-pulse"></div>
     </div>
-    <div class="idle-greeting" id="idle-greeting">Good Morning</div>
-    <div class="idle-tagline" id="idle-tagline">The mission continues.</div>
-    <div class="idle-meta">
-      <span id="idle-time">00:00</span>
-      <span class="idle-divider">·</span>
-      <span id="idle-date">—</span>
+
+    <!-- Greeting -->
+    <div class="idle-greeting-wrap">
+      <div class="idle-eyebrow">PERSONAL OPERATING SYSTEM</div>
+      <h1 class="idle-greeting" id="idle-greeting">Good Morning</h1>
+      <p class="idle-tagline" id="idle-tagline">The mission continues.</p>
     </div>
-    <div class="idle-enter">
-      <span>PRESS ENTER OR CLICK TO BEGIN</span>
+
+    <!-- Time / Date -->
+    <div class="idle-time-wrap">
+      <div class="idle-time-main" id="idle-time">00:00</div>
+      <div class="idle-time-date" id="idle-date">—</div>
+    </div>
+
+    <!-- Enter prompt -->
+    <div class="idle-enter-wrap">
+      <div class="idle-enter-line"></div>
+      <span class="idle-enter-text">PRESS ENTER OR CLICK TO INITIALIZE</span>
+      <div class="idle-enter-line"></div>
     </div>
   </div>
-  <div class="idle-corner tl">EVE OS</div>
-  <div class="idle-corner tr">v1.0</div>
-  <div class="idle-corner bl">PERSONAL SYSTEM</div>
-  <div class="idle-corner br" id="idle-corner-time">—</div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     MAIN APP SHELL
-════════════════════════════════════════════ -->
+<!-- ════════════════════════════════════
+     CINEMATIC TRANSITION VEIL
+════════════════════════════════════ -->
+<div id="transition-veil"></div>
+
+<!-- ════════════════════════════════════
+     APP SHELL
+════════════════════════════════════ -->
 <div id="app" class="hidden">
 
-  <!-- SIDEBAR NAV -->
+  <!-- SIDEBAR -->
   <nav id="sidebar">
-    <div class="sidebar-top">
-      <div class="nav-logo">
-        <svg viewBox="0 0 32 32" fill="none" class="logo-icon">
-          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
-          <circle cx="16" cy="16" r="7" stroke="currentColor" stroke-width="1" opacity="0.6"/>
-          <circle cx="16" cy="16" r="2" fill="currentColor"/>
-          <line x1="16" y1="3" x2="16" y2="9" stroke="currentColor" stroke-width="0.8"/>
-          <line x1="16" y1="23" x2="16" y2="29" stroke="currentColor" stroke-width="0.8"/>
-          <line x1="3" y1="16" x2="9" y2="16" stroke="currentColor" stroke-width="0.8"/>
-          <line x1="23" y1="16" x2="29" y2="16" stroke="currentColor" stroke-width="0.8"/>
-        </svg>
-        <span class="logo-text">EVE</span>
-      </div>
+    <div class="sidebar-brand">
+      <svg class="brand-sigil" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="0.7" fill="none" opacity="0.3"/>
+        <circle cx="18" cy="18" r="8" stroke="currentColor" stroke-width="0.9" fill="none" opacity="0.5"/>
+        <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+        <line x1="18" y1="3" x2="18" y2="10" stroke="currentColor" stroke-width="1"/>
+        <line x1="18" y1="26" x2="18" y2="33" stroke="currentColor" stroke-width="1"/>
+        <line x1="3" y1="18" x2="10" y2="18" stroke="currentColor" stroke-width="1"/>
+        <line x1="26" y1="18" x2="33" y2="18" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <span class="brand-name">EVE</span>
     </div>
-    <ul class="nav-links">
+
+    <ul class="nav-list">
       <li class="nav-item active" data-view="dashboard">
-        <span class="nav-icon">⬡</span>
+        <div class="nav-indicator"></div>
+        <svg class="nav-icon-svg" viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="11" y="2" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="11" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="11" y="11" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
         <span class="nav-label">Dashboard</span>
       </li>
       <li class="nav-item" data-view="focus">
-        <span class="nav-icon">◎</span>
+        <div class="nav-indicator"></div>
+        <svg class="nav-icon-svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
         <span class="nav-label">Focus</span>
       </li>
       <li class="nav-item" data-view="training">
-        <span class="nav-icon">⬟</span>
+        <div class="nav-indicator"></div>
+        <svg class="nav-icon-svg" viewBox="0 0 20 20"><path d="M3 10h2M15 10h2M5 10l2-3h6l2 3M5 10l2 3h6l2-3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
         <span class="nav-label">Training</span>
       </li>
       <li class="nav-item" data-view="journal">
-        <span class="nav-icon">◈</span>
+        <div class="nav-indicator"></div>
+        <svg class="nav-icon-svg" viewBox="0 0 20 20"><rect x="4" y="2" width="12" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="7" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1"/><line x1="7" y1="10" x2="13" y2="10" stroke="currentColor" stroke-width="1"/><line x1="7" y1="13" x2="10" y2="13" stroke="currentColor" stroke-width="1"/></svg>
         <span class="nav-label">Journal</span>
       </li>
       <li class="nav-item" data-view="reading">
-        <span class="nav-icon">◻</span>
+        <div class="nav-indicator"></div>
+        <svg class="nav-icon-svg" viewBox="0 0 20 20"><path d="M3 4h6a2 2 0 0 1 2 2v11a1.5 1.5 0 0 0-1.5-1.5H3V4z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M17 4h-6a2 2 0 0 0-2 2v11a1.5 1.5 0 0 1 1.5-1.5H17V4z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
         <span class="nav-label">Reading</span>
       </li>
       <li class="nav-item" data-view="tasks">
-        <span class="nav-icon">◷</span>
+        <div class="nav-indicator"></div>
+        <svg class="nav-icon-svg" viewBox="0 0 20 20"><line x1="3" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.2"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.2"/><line x1="3" y1="15" x2="11" y2="15" stroke="currentColor" stroke-width="1.2"/></svg>
         <span class="nav-label">Tasks</span>
       </li>
     </ul>
-    <div class="sidebar-bottom">
-      <div class="sidebar-clock">
-        <div id="sidebar-time">00:00</div>
-        <div id="sidebar-date-short">—</div>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-time-block">
+        <div class="sb-time" id="sidebar-time">00:00</div>
+        <div class="sb-date" id="sidebar-date-short">—</div>
       </div>
+      <div class="sidebar-status-dot"></div>
     </div>
   </nav>
 
@@ -109,330 +174,374 @@
     <button id="mobile-menu-btn" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
-    <div class="mobile-logo">EVE</div>
-    <div id="mobile-time">00:00</div>
+    <span class="mobile-brand">EVE</span>
+    <div id="mobile-time" class="mobile-time-display">00:00</div>
   </header>
 
-  <!-- MOBILE NAV OVERLAY -->
+  <!-- MOBILE NAV -->
   <div id="mobile-nav-overlay" class="hidden">
-    <ul class="mobile-nav-links">
-      <li class="mobile-nav-item active" data-view="dashboard">⬡ Dashboard</li>
-      <li class="mobile-nav-item" data-view="focus">◎ Focus</li>
-      <li class="mobile-nav-item" data-view="training">⬟ Training</li>
-      <li class="mobile-nav-item" data-view="journal">◈ Journal</li>
-      <li class="mobile-nav-item" data-view="reading">◻ Reading</li>
-      <li class="mobile-nav-item" data-view="tasks">◷ Tasks</li>
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item active" data-view="dashboard">Dashboard</li>
+      <li class="mobile-nav-item" data-view="focus">Focus</li>
+      <li class="mobile-nav-item" data-view="training">Training</li>
+      <li class="mobile-nav-item" data-view="journal">Journal</li>
+      <li class="mobile-nav-item" data-view="reading">Reading</li>
+      <li class="mobile-nav-item" data-view="tasks">Tasks</li>
     </ul>
   </div>
 
-  <!-- MAIN CONTENT AREA -->
+  <!-- MAIN -->
   <main id="main-content">
 
-    <!-- ─── DASHBOARD VIEW ─── -->
+    <!-- ── DASHBOARD ── -->
     <section id="view-dashboard" class="view active">
-      <div class="view-header">
-        <h1 class="view-title">Dashboard</h1>
-        <div class="view-subtitle" id="dash-greeting">—</div>
-      </div>
-      <div class="dashboard-grid">
-
-        <!-- CLOCK CARD -->
-        <div class="dash-card clock-card">
-          <div class="card-label">BRASÍLIA TIME</div>
-          <div class="dash-clock" id="dash-clock">00:00:00</div>
-          <div class="dash-date" id="dash-date">—</div>
+      <header class="view-head">
+        <div class="view-head-left">
+          <div class="view-eyebrow" id="dash-greeting">—</div>
+          <h1 class="view-title">Dashboard</h1>
         </div>
-
-        <!-- BIBLE VERSE -->
-        <div class="dash-card verse-card">
-          <div class="card-label">DAILY VERSE</div>
-          <div class="verse-text" id="verse-text">—</div>
-          <div class="verse-ref" id="verse-ref">—</div>
+        <div class="view-head-right">
+          <div class="view-head-date" id="view-date-display">—</div>
         </div>
+      </header>
 
-        <!-- ANIME QUOTE -->
-        <div class="dash-card quote-card">
-          <div class="card-label">TRANSMISSION</div>
-          <div class="quote-text" id="quote-text">—</div>
-          <div class="quote-source" id="quote-source">—</div>
+      <div class="dash-grid">
+        <!-- Clock -->
+        <div class="card card--clock">
+          <div class="card-chip">BRASÍLIA · BRT</div>
+          <div class="clock-digits" id="dash-clock">00:00:00</div>
+          <div class="clock-date" id="dash-date">—</div>
+          <div class="card-glow-line"></div>
         </div>
 
-        <!-- NAV CARDS -->
-        <div class="dash-card nav-card" data-view="focus">
-          <div class="nav-card-icon">◎</div>
-          <div class="nav-card-title">Focus</div>
-          <div class="nav-card-desc">Enter deep work mode</div>
-          <div class="nav-card-stat" id="focus-stat">0 sessions today</div>
-        </div>
-        <div class="dash-card nav-card" data-view="training">
-          <div class="nav-card-icon">⬟</div>
-          <div class="nav-card-title">Training</div>
-          <div class="nav-card-desc">Log your workout</div>
-          <div class="nav-card-stat" id="training-stat">No session today</div>
-        </div>
-        <div class="dash-card nav-card" data-view="journal">
-          <div class="nav-card-icon">◈</div>
-          <div class="nav-card-title">Journal</div>
-          <div class="nav-card-desc">Reflect and record</div>
-          <div class="nav-card-stat" id="journal-stat">No entry today</div>
-        </div>
-        <div class="dash-card nav-card" data-view="reading">
-          <div class="nav-card-icon">◻</div>
-          <div class="nav-card-title">Reading</div>
-          <div class="nav-card-desc">Track your books</div>
-          <div class="nav-card-stat" id="reading-stat">0 books tracked</div>
-        </div>
-        <div class="dash-card nav-card" data-view="tasks">
-          <div class="nav-card-icon">◷</div>
-          <div class="nav-card-title">Tasks</div>
-          <div class="nav-card-desc">Mission objectives</div>
-          <div class="nav-card-stat" id="tasks-stat">0 pending</div>
+        <!-- Bible verse -->
+        <div class="card card--verse">
+          <div class="card-chip">DAILY VERSE</div>
+          <blockquote class="verse-body" id="verse-text">—</blockquote>
+          <cite class="verse-cite" id="verse-ref">—</cite>
         </div>
 
+        <!-- Anime quote -->
+        <div class="card card--quote">
+          <div class="card-chip">TRANSMISSION</div>
+          <p class="quote-body" id="quote-text">—</p>
+          <span class="quote-attr" id="quote-source">—</span>
+        </div>
+
+        <!-- Nav cards -->
+        <div class="card card--nav" data-view="focus">
+          <div class="nav-card-header">
+            <svg class="nc-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+            <span class="nc-arrow">→</span>
+          </div>
+          <div class="nc-title">Focus</div>
+          <div class="nc-desc">Deep work sessions</div>
+          <div class="nc-stat" id="focus-stat">—</div>
+        </div>
+
+        <div class="card card--nav" data-view="training">
+          <div class="nav-card-header">
+            <svg class="nc-icon" viewBox="0 0 24 24"><path d="M4 12h2M18 12h2M6 12l3-4h6l3 4M6 12l3 4h6l3-4" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+            <span class="nc-arrow">→</span>
+          </div>
+          <div class="nc-title">Training</div>
+          <div class="nc-desc">Performance tracking</div>
+          <div class="nc-stat" id="training-stat">—</div>
+        </div>
+
+        <div class="card card--nav" data-view="journal">
+          <div class="nav-card-header">
+            <svg class="nc-icon" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1"/><line x1="8" y1="8" x2="16" y2="8" stroke="currentColor" stroke-width="0.8"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="0.8"/><line x1="8" y1="16" x2="12" y2="16" stroke="currentColor" stroke-width="0.8"/></svg>
+            <span class="nc-arrow">→</span>
+          </div>
+          <div class="nc-title">Journal</div>
+          <div class="nc-desc">Reflect and record</div>
+          <div class="nc-stat" id="journal-stat">—</div>
+        </div>
+
+        <div class="card card--nav" data-view="reading">
+          <div class="nav-card-header">
+            <svg class="nc-icon" viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4V5z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 5h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8V5z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+            <span class="nc-arrow">→</span>
+          </div>
+          <div class="nc-title">Reading</div>
+          <div class="nc-desc">Knowledge tracking</div>
+          <div class="nc-stat" id="reading-stat">—</div>
+        </div>
+
+        <div class="card card--nav" data-view="tasks">
+          <div class="nav-card-header">
+            <svg class="nc-icon" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="1"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1"/><line x1="4" y1="18" x2="13" y2="18" stroke="currentColor" stroke-width="1"/></svg>
+            <span class="nc-arrow">→</span>
+          </div>
+          <div class="nc-title">Tasks</div>
+          <div class="nc-desc">Mission objectives</div>
+          <div class="nc-stat" id="tasks-stat">—</div>
+        </div>
       </div>
     </section>
 
-    <!-- ─── FOCUS VIEW ─── -->
+    <!-- ── FOCUS ── -->
     <section id="view-focus" class="view hidden">
-      <div class="view-header">
-        <h1 class="view-title">Focus Mode</h1>
-        <div class="view-subtitle">Enter the deep work state.</div>
-      </div>
+      <header class="view-head">
+        <div class="view-head-left">
+          <div class="view-eyebrow">CONCENTRATION CHAMBER</div>
+          <h1 class="view-title">Focus Mode</h1>
+        </div>
+      </header>
 
-      <div class="focus-container">
-        <!-- MODE SELECTOR -->
-        <div class="focus-modes" id="focus-modes">
-          <button class="focus-mode-btn active" data-mode="stopwatch" data-seconds="0">Stopwatch</button>
-          <button class="focus-mode-btn" data-mode="pomodoro" data-seconds="1500">25 min</button>
-          <button class="focus-mode-btn" data-mode="deep50" data-seconds="3000">50 min</button>
-          <button class="focus-mode-btn" data-mode="deep90" data-seconds="5400">90 min</button>
+      <div class="focus-wrap">
+        <!-- Mode buttons -->
+        <div class="focus-mode-row" id="focus-modes">
+          <button class="fmode-btn active" data-mode="stopwatch" data-seconds="0">Stopwatch</button>
+          <button class="fmode-btn" data-mode="pomodoro" data-seconds="1500">25 min</button>
+          <button class="fmode-btn" data-mode="deep50" data-seconds="3000">50 min</button>
+          <button class="fmode-btn" data-mode="deep90" data-seconds="5400">90 min</button>
         </div>
 
-        <!-- TIMER DISPLAY -->
-        <div class="focus-timer-wrap">
-          <svg class="timer-ring" viewBox="0 0 300 300">
-            <circle class="ring-bg" cx="150" cy="150" r="130"/>
-            <circle class="ring-progress" id="ring-progress" cx="150" cy="150" r="130"/>
+        <!-- Timer centerpiece -->
+        <div class="focus-centerpiece" id="focus-fullscreen-target">
+          <!-- Ambient rings -->
+          <div class="focus-ambient-ring far-1"></div>
+          <div class="focus-ambient-ring far-2"></div>
+          <div class="focus-ambient-ring far-3"></div>
+
+          <svg class="focus-ring-svg" viewBox="0 0 340 340">
+            <!-- Tick marks -->
+            <g class="tick-marks" opacity="0.15">
+              <line x1="170" y1="22" x2="170" y2="34" stroke="#3ecfff" stroke-width="1.5"/>
+              <line x1="255" y1="45" x2="248" y2="57" stroke="#3ecfff" stroke-width="1"/>
+              <line x1="318" y1="128" x2="306" y2="135" stroke="#3ecfff" stroke-width="1"/>
+              <line x1="318" y1="212" x2="306" y2="205" stroke="#3ecfff" stroke-width="1"/>
+              <line x1="255" y1="295" x2="248" y2="283" stroke="#3ecfff" stroke-width="1"/>
+              <line x1="170" y1="318" x2="170" y2="306" stroke="#3ecfff" stroke-width="1.5"/>
+              <line x1="85" y1="295" x2="92" y2="283" stroke="#3ecfff" stroke-width="1"/>
+              <line x1="22" y1="212" x2="34" y2="205" stroke="#3ecfff" stroke-width="1"/>
+              <line x1="22" y1="128" x2="34" y2="135" stroke="#3ecfff" stroke-width="1"/>
+              <line x1="85" y1="45" x2="92" y2="57" stroke="#3ecfff" stroke-width="1"/>
+            </g>
+            <!-- BG ring -->
+            <circle class="focus-ring-bg" cx="170" cy="170" r="148"/>
+            <!-- Secondary ring -->
+            <circle class="focus-ring-secondary" cx="170" cy="170" r="140" fill="none" stroke="rgba(62,207,255,0.04)" stroke-width="1"/>
+            <!-- Progress arc -->
+            <circle class="focus-ring-prog" id="ring-progress" cx="170" cy="170" r="148"/>
+            <!-- Glow arc (duplicate, filtered) -->
+            <circle class="focus-ring-glow" id="ring-glow" cx="170" cy="170" r="148"/>
           </svg>
-          <div class="focus-timer-inner">
-            <div class="focus-status" id="focus-status">READY</div>
-            <div class="focus-timer" id="focus-timer">00:00</div>
-            <div class="focus-mode-label" id="focus-mode-label">Stopwatch</div>
+
+          <div class="focus-inner">
+            <div class="focus-status-label" id="focus-status">READY</div>
+            <div class="focus-digits" id="focus-timer">00:00</div>
+            <div class="focus-mode-name" id="focus-mode-label">Stopwatch</div>
           </div>
+
+          <!-- Fullscreen toggle -->
+          <button class="focus-fs-btn" id="focus-fs-btn" title="Fullscreen">
+            <svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
         </div>
 
-        <!-- CONTROLS -->
-        <div class="focus-controls">
-          <button class="focus-ctrl-btn" id="focus-start-btn">START</button>
-          <button class="focus-ctrl-btn secondary" id="focus-reset-btn">RESET</button>
+        <!-- Controls -->
+        <div class="focus-controls-row">
+          <button class="focus-btn-primary" id="focus-start-btn">START</button>
+          <button class="focus-btn-secondary" id="focus-reset-btn">RESET</button>
         </div>
 
-        <!-- SESSION LOG FORM (shown after timer ends or manually) -->
-        <div class="focus-log" id="focus-log" style="display:none;">
-          <div class="focus-log-title">SESSION DEBRIEF</div>
+        <!-- Session log -->
+        <div class="focus-debrief" id="focus-log" style="display:none">
+          <div class="debrief-header">
+            <span class="debrief-icon">◈</span>
+            <span class="debrief-title">SESSION DEBRIEF</span>
+          </div>
           <input type="text" class="eve-input" id="focus-log-subject" placeholder="What did you work on?">
-          <div class="focus-log-row">
-            <label class="eve-label">Productivity</label>
-            <div class="star-rating" id="focus-productivity">
-              <span data-val="1">◆</span><span data-val="2">◆</span><span data-val="3">◆</span><span data-val="4">◆</span><span data-val="5">◆</span>
+          <div class="debrief-rating-row">
+            <span class="eve-label">Productivity</span>
+            <div class="rating-stars" id="focus-productivity">
+              <span data-val="1">◆</span><span data-val="2">◆</span><span data-val="3">◆</span>
+              <span data-val="4">◆</span><span data-val="5">◆</span>
             </div>
           </div>
           <textarea class="eve-input eve-textarea" id="focus-log-notes" placeholder="Notes and reflections..."></textarea>
           <button class="eve-btn" id="focus-log-save">SAVE SESSION</button>
         </div>
 
-        <!-- SESSION HISTORY -->
-        <div class="focus-history">
-          <div class="section-label">RECENT SESSIONS</div>
-          <div id="focus-history-list" class="history-list"></div>
+        <!-- History -->
+        <div class="focus-history-section">
+          <div class="section-chip">RECENT SESSIONS</div>
+          <div id="focus-history-list" class="history-stack"></div>
         </div>
       </div>
     </section>
 
-    <!-- ─── TRAINING VIEW ─── -->
+    <!-- ── TRAINING ── -->
     <section id="view-training" class="view hidden">
-      <div class="view-header">
-        <h1 class="view-title">Training</h1>
-        <div class="view-subtitle">Build through repetition.</div>
-      </div>
+      <header class="view-head">
+        <div class="view-head-left">
+          <div class="view-eyebrow">PERFORMANCE SYSTEM</div>
+          <h1 class="view-title">Training</h1>
+        </div>
+        <button class="eve-btn" id="new-workout-btn">+ New Session</button>
+      </header>
 
-      <div class="training-container">
-        <div class="training-actions">
-          <button class="eve-btn" id="new-workout-btn">+ NEW SESSION</button>
+      <!-- Workout form -->
+      <div id="workout-form" class="eve-panel" style="display:none">
+        <div class="panel-section-label">SESSION</div>
+        <div class="two-col">
+          <input type="text" class="eve-input" id="workout-name" placeholder="Session name">
+          <input type="date" class="eve-input" id="workout-date">
         </div>
 
-        <!-- NEW WORKOUT FORM -->
-        <div id="workout-form" class="workout-form" style="display:none;">
-          <div class="form-section-title">SESSION DETAILS</div>
-          <div class="form-row">
-            <input type="text" class="eve-input" id="workout-name" placeholder="Session name (e.g. Upper Body)">
-            <input type="date" class="eve-input" id="workout-date">
-          </div>
-
-          <div class="form-section-title">OBSERVATIONS</div>
-          <div class="obs-grid">
-            <div class="obs-item">
-              <label class="eve-label">Energy</label>
-              <select class="eve-select" id="obs-energy">
-                <option value="">—</option>
-                <option>1 — Depleted</option><option>2</option><option>3 — Neutral</option><option>4</option><option>5 — Peak</option>
-              </select>
-            </div>
-            <div class="obs-item">
-              <label class="eve-label">Sleep Quality</label>
-              <select class="eve-select" id="obs-sleep">
-                <option value="">—</option>
-                <option>1 — Poor</option><option>2</option><option>3 — OK</option><option>4</option><option>5 — Excellent</option>
-              </select>
-            </div>
-            <div class="obs-item">
-              <label class="eve-label">Motivation</label>
-              <select class="eve-select" id="obs-motivation">
-                <option value="">—</option>
-                <option>1 — Low</option><option>2</option><option>3 — Neutral</option><option>4</option><option>5 — High</option>
-              </select>
-            </div>
-            <div class="obs-item">
-              <label class="eve-label">Fatigue</label>
-              <select class="eve-select" id="obs-fatigue">
-                <option value="">—</option>
-                <option>1 — Fresh</option><option>2</option><option>3 — Moderate</option><option>4</option><option>5 — Crushed</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-section-title">EXERCISES</div>
-          <div id="exercises-list"></div>
-          <button class="eve-btn secondary" id="add-exercise-btn">+ ADD EXERCISE</button>
-
-          <div class="form-section-title">CARDIO</div>
-          <div class="form-row">
-            <input type="number" class="eve-input" id="cardio-duration" placeholder="Duration (min)">
-            <input type="number" class="eve-input" id="cardio-distance" placeholder="Distance (km)">
-          </div>
-          <div class="form-row">
-            <input type="number" class="eve-input" id="cardio-speed" placeholder="Speed (km/h)">
-            <input type="number" class="eve-input" id="cardio-incline" placeholder="Incline (%)">
-          </div>
-          <input type="number" class="eve-input" id="cardio-calories" placeholder="Calories burned">
-
-          <textarea class="eve-input eve-textarea" id="workout-notes" placeholder="Session notes..."></textarea>
-          <div style="display:flex;gap:12px;margin-top:8px;">
-            <button class="eve-btn" id="save-workout-btn">SAVE SESSION</button>
-            <button class="eve-btn secondary" id="cancel-workout-btn">CANCEL</button>
-          </div>
-        </div>
-
-        <!-- WORKOUT HISTORY -->
-        <div class="section-label" style="margin-top:32px;">SESSION HISTORY</div>
-        <div id="workout-history" class="history-list"></div>
-      </div>
-    </section>
-
-    <!-- ─── JOURNAL VIEW ─── -->
-    <section id="view-journal" class="view hidden">
-      <div class="view-header">
-        <h1 class="view-title">Journal</h1>
-        <div class="view-subtitle">Record. Reflect. Evolve.</div>
-      </div>
-
-      <div class="journal-container">
-        <button class="eve-btn" id="new-journal-btn">+ NEW ENTRY</button>
-
-        <!-- JOURNAL FORM -->
-        <div id="journal-form" class="journal-form" style="display:none;">
-          <div class="form-row">
-            <input type="date" class="eve-input" id="journal-date">
-            <select class="eve-select" id="journal-mood">
-              <option value="">Mood</option>
-              <option>🔥 Focused</option>
-              <option>⚡ Energized</option>
-              <option>😐 Neutral</option>
-              <option>💤 Tired</option>
-              <option>🌑 Dark</option>
-              <option>✨ Grateful</option>
-              <option>⚔️ Determined</option>
+        <div class="panel-section-label">READINESS</div>
+        <div class="obs-row">
+          <div class="obs-cell">
+            <label class="eve-label">Energy</label>
+            <select class="eve-select" id="obs-energy">
+              <option value="">—</option>
+              <option>1 · Depleted</option><option>2</option><option>3 · Neutral</option><option>4</option><option>5 · Peak</option>
             </select>
           </div>
-          <textarea class="eve-input eve-textarea tall" id="journal-reflection" placeholder="Reflections..."></textarea>
-          <textarea class="eve-input eve-textarea" id="journal-wins" placeholder="Today's wins..."></textarea>
-          <textarea class="eve-input eve-textarea" id="journal-struggles" placeholder="Struggles faced..."></textarea>
-          <textarea class="eve-input eve-textarea" id="journal-thoughts" placeholder="Raw thoughts..."></textarea>
-          <div style="display:flex;gap:12px;margin-top:8px;">
-            <button class="eve-btn" id="save-journal-btn">SAVE ENTRY</button>
-            <button class="eve-btn secondary" id="cancel-journal-btn">CANCEL</button>
+          <div class="obs-cell">
+            <label class="eve-label">Sleep</label>
+            <select class="eve-select" id="obs-sleep">
+              <option value="">—</option>
+              <option>1 · Poor</option><option>2</option><option>3 · OK</option><option>4</option><option>5 · Great</option>
+            </select>
+          </div>
+          <div class="obs-cell">
+            <label class="eve-label">Motivation</label>
+            <select class="eve-select" id="obs-motivation">
+              <option value="">—</option>
+              <option>1 · Low</option><option>2</option><option>3 · Neutral</option><option>4</option><option>5 · High</option>
+            </select>
+          </div>
+          <div class="obs-cell">
+            <label class="eve-label">Fatigue</label>
+            <select class="eve-select" id="obs-fatigue">
+              <option value="">—</option>
+              <option>1 · Fresh</option><option>2</option><option>3 · Moderate</option><option>4</option><option>5 · Heavy</option>
+            </select>
           </div>
         </div>
 
-        <div class="section-label" style="margin-top:32px;">ENTRIES</div>
-        <div id="journal-list" class="history-list"></div>
+        <div class="panel-section-label">EXERCISES</div>
+        <div id="exercises-list"></div>
+        <button class="eve-btn eve-btn--ghost" id="add-exercise-btn">+ Add Exercise</button>
+
+        <div class="panel-section-label">CARDIO</div>
+        <div class="two-col">
+          <input type="number" class="eve-input" id="cardio-duration" placeholder="Duration (min)">
+          <input type="number" class="eve-input" id="cardio-distance" placeholder="Distance (km)">
+        </div>
+        <div class="two-col">
+          <input type="number" class="eve-input" id="cardio-speed" placeholder="Speed (km/h)">
+          <input type="number" class="eve-input" id="cardio-incline" placeholder="Incline (%)">
+        </div>
+        <input type="number" class="eve-input" id="cardio-calories" placeholder="Calories">
+
+        <textarea class="eve-input eve-textarea" id="workout-notes" placeholder="Session notes..."></textarea>
+        <div class="form-actions">
+          <button class="eve-btn" id="save-workout-btn">Save Session</button>
+          <button class="eve-btn eve-btn--ghost" id="cancel-workout-btn">Cancel</button>
+        </div>
       </div>
+
+      <div class="section-chip" style="margin-top:32px">SESSION HISTORY</div>
+      <div id="workout-history" class="history-stack"></div>
     </section>
 
-    <!-- ─── READING VIEW ─── -->
+    <!-- ── JOURNAL ── -->
+    <section id="view-journal" class="view hidden">
+      <header class="view-head">
+        <div class="view-head-left">
+          <div class="view-eyebrow">PERSONAL LOG</div>
+          <h1 class="view-title">Journal</h1>
+        </div>
+        <button class="eve-btn" id="new-journal-btn">+ New Entry</button>
+      </header>
+
+      <div id="journal-form" class="eve-panel" style="display:none">
+        <div class="two-col">
+          <input type="date" class="eve-input" id="journal-date">
+          <select class="eve-select" id="journal-mood">
+            <option value="">Mood</option>
+            <option>🔥 Focused</option><option>⚡ Energized</option><option>😐 Neutral</option>
+            <option>💤 Tired</option><option>🌑 Dark</option><option>✨ Grateful</option><option>⚔️ Determined</option>
+          </select>
+        </div>
+        <textarea class="eve-input eve-textarea journal-tall" id="journal-reflection" placeholder="Reflections..."></textarea>
+        <textarea class="eve-input eve-textarea" id="journal-wins" placeholder="Today's wins..."></textarea>
+        <textarea class="eve-input eve-textarea" id="journal-struggles" placeholder="Struggles faced..."></textarea>
+        <textarea class="eve-input eve-textarea" id="journal-thoughts" placeholder="Raw thoughts..."></textarea>
+        <div class="form-actions">
+          <button class="eve-btn" id="save-journal-btn">Save Entry</button>
+          <button class="eve-btn eve-btn--ghost" id="cancel-journal-btn">Cancel</button>
+        </div>
+      </div>
+
+      <div class="section-chip" style="margin-top:32px">ENTRIES</div>
+      <div id="journal-list" class="journal-stack"></div>
+    </section>
+
+    <!-- ── READING ── -->
     <section id="view-reading" class="view hidden">
-      <div class="view-header">
-        <h1 class="view-title">Reading</h1>
-        <div class="view-subtitle">The disciplined mind never stops.</div>
-      </div>
-
-      <div class="reading-container">
-        <button class="eve-btn" id="add-book-btn">+ ADD BOOK</button>
-
-        <!-- ADD BOOK FORM -->
-        <div id="book-form" class="journal-form" style="display:none;">
-          <div class="form-row">
-            <input type="text" class="eve-input" id="book-title" placeholder="Title">
-            <input type="text" class="eve-input" id="book-author" placeholder="Author">
-          </div>
-          <div class="form-row">
-            <input type="number" class="eve-input" id="book-pages-total" placeholder="Total pages">
-            <input type="number" class="eve-input" id="book-pages-read" placeholder="Pages read">
-          </div>
-          <select class="eve-select" id="book-status">
-            <option>Reading</option>
-            <option>Completed</option>
-            <option>Queued</option>
-            <option>Paused</option>
-          </select>
-          <textarea class="eve-input eve-textarea" id="book-notes" placeholder="Notes and favorite quotes..."></textarea>
-          <div style="display:flex;gap:12px;margin-top:8px;">
-            <button class="eve-btn" id="save-book-btn">ADD BOOK</button>
-            <button class="eve-btn secondary" id="cancel-book-btn">CANCEL</button>
-          </div>
+      <header class="view-head">
+        <div class="view-head-left">
+          <div class="view-eyebrow">KNOWLEDGE ARCHIVE</div>
+          <h1 class="view-title">Reading</h1>
         </div>
+        <button class="eve-btn" id="add-book-btn">+ Add Book</button>
+      </header>
 
-        <div id="books-list" class="books-grid"></div>
+      <div id="book-form" class="eve-panel" style="display:none">
+        <div class="two-col">
+          <input type="text" class="eve-input" id="book-title" placeholder="Title">
+          <input type="text" class="eve-input" id="book-author" placeholder="Author">
+        </div>
+        <div class="two-col">
+          <input type="number" class="eve-input" id="book-pages-total" placeholder="Total pages">
+          <input type="number" class="eve-input" id="book-pages-read" placeholder="Pages read">
+        </div>
+        <select class="eve-select" id="book-status">
+          <option>Reading</option><option>Completed</option><option>Queued</option><option>Paused</option>
+        </select>
+        <textarea class="eve-input eve-textarea" id="book-notes" placeholder="Notes and favorite quotes..."></textarea>
+        <div class="form-actions">
+          <button class="eve-btn" id="save-book-btn">Add Book</button>
+          <button class="eve-btn eve-btn--ghost" id="cancel-book-btn">Cancel</button>
+        </div>
       </div>
+
+      <div id="books-list" class="books-grid"></div>
     </section>
 
-    <!-- ─── TASKS VIEW ─── -->
+    <!-- ── TASKS ── -->
     <section id="view-tasks" class="view hidden">
-      <div class="view-header">
-        <h1 class="view-title">Tasks</h1>
-        <div class="view-subtitle">Mission objectives.</div>
+      <header class="view-head">
+        <div class="view-head-left">
+          <div class="view-eyebrow">MISSION CONTROL</div>
+          <h1 class="view-title">Tasks</h1>
+        </div>
+      </header>
+
+      <div class="task-compose">
+        <input type="text" class="eve-input task-compose-input" id="task-input" placeholder="New objective...">
+        <select class="eve-select task-compose-priority" id="task-priority">
+          <option value="high">HIGH</option>
+          <option value="med" selected>MED</option>
+          <option value="low">LOW</option>
+        </select>
+        <button class="eve-btn" id="add-task-btn">ADD</button>
       </div>
 
-      <div class="tasks-container">
-        <div class="task-input-row">
-          <input type="text" class="eve-input" id="task-input" placeholder="New objective...">
-          <select class="eve-select small" id="task-priority">
-            <option value="high">HIGH</option>
-            <option value="med" selected>MED</option>
-            <option value="low">LOW</option>
-          </select>
-          <button class="eve-btn" id="add-task-btn">ADD</button>
+      <div class="tasks-columns">
+        <div class="task-col">
+          <div class="section-chip">ACTIVE</div>
+          <div id="tasks-active" class="task-list"></div>
         </div>
-
-        <div class="tasks-sections">
-          <div class="task-group">
-            <div class="section-label">ACTIVE</div>
-            <div id="tasks-active" class="tasks-list"></div>
-          </div>
-          <div class="task-group">
-            <div class="section-label">COMPLETED</div>
-            <div id="tasks-done" class="tasks-list"></div>
-          </div>
+        <div class="task-col">
+          <div class="section-chip">COMPLETED</div>
+          <div id="tasks-done" class="task-list"></div>
         </div>
       </div>
     </section>
@@ -443,3 +552,7 @@
 <script src="script.js"></script>
 </body>
 </html>
+HTMLEOF
+Saída
+
+exit code 0
